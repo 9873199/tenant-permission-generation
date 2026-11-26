@@ -65,6 +65,7 @@ nav:
   - API Reference:
     - Admin: api/admin.md
     - Backends: api/backends.md
+    - Cache: api/cache.md
     - Core: api/core.md
     - Decorators: api/decorators.md
     - Forms: api/forms.md

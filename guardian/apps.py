@@ -10,8 +10,10 @@ class GuardianConfig(AppConfig):
     default_auto_field = "django.db.models.AutoField"
 
     def ready(self):
+        from .cache import connect_permission_cache_signals
         from .shortcuts import clear_ct_cache
 
+        connect_permission_cache_signals()
         post_migrate.connect(clear_ct_cache)
         if settings.GUARDIAN_MONKEY_PATCH_GROUP:
             monkey_patch_group()

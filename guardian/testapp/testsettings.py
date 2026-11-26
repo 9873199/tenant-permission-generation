@@ -45,7 +45,13 @@ SECRET_KEY = "".join(random.choice(string.ascii_letters) for x in range(40))
 
 # Database specific
 
-DATABASES = {"default": env.db(default="sqlite:///")}
+DATABASES = {
+    "default": env.db(default="sqlite:///"),
+    # Used by the permission-cache isolation tests.  Both aliases start empty
+    # and are migrated independently, which lets tests create identical user,
+    # group and object primary keys in each database.
+    "tenant": env.db("TENANT_DATABASE_URL", default="sqlite:///"),
+}
 
 
 TEMPLATES = [

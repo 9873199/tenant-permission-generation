@@ -170,6 +170,79 @@ direct permission models.
 
 Defaults to `False`.
 
+## `GUARDIAN_PERMISSION_CACHE_GENERATION`
+
+!!! abstract "Added in the next release"
+
+Optional generation reader for `ObjectPermissionChecker` caches.  When this
+setting is unset (the default), cache keys use a constant generation and
+guardian performs no additional reads or invalidation work.  Existing
+single-object, `prefetch_perms()` and `GUARDIAN_AUTO_PREFETCH` performance is
+therefore unchanged.
+
+When configured, every cache entry is namespaced by:
+
+- the database alias the object was read from;
+- the concrete `ContentType` id in that database;
+- the object primary key, normalised to a string (integer, UUID, text, etc.);
+- the subject identity (`user` or `group`, model label and primary key);
+- the generation value returned for that alias.
+
+The value may be an import path, a policy instance, a policy class, or a
+callable that accepts the database alias and returns a hashable generation:
+
+```python
+# settings.py
+GUARDIAN_PERMISSION_CACHE_GENERATION = "myapp.cache.PermissionGenerationPolicy"
+```
+
+A policy object may also implement invalidation:
+
+```python
+class PermissionGenerationPolicy:
+    enabled = True
+
+    def get_generation(self, database_alias):
+        return generation_store.get(database_alias, 0)
+
+    def invalidate(self, database_alias):
+        generation_store.increment(database_alias)
+```
+
+Permission row saves/deletes, group membership changes and deletion of a
+permissioned object call the invalidation side through
+`transaction.on_commit()`.  A rolled-back transaction therefore neither clears
+cache entries nor publishes a generation early.  A prefetch that started in an
+older generation is discarded before publication, so it cannot overwrite a
+newer generation's entries.
+
+For multiple worker processes the generation store must be shared (for
+example Redis, Django's cache framework, or a database row).  The bundled
+`guardian.cache.InMemoryPermissionCacheGenerationPolicy` is process-local and
+is intended for tests and single-process deployments.
+
+Defaults to `None` (generation tracking disabled).
+
+## `GUARDIAN_PERMISSION_CACHE_INVALIDATOR`
+
+!!! abstract "Added in the next release"
+
+Optional invalidation callback, independent of the generation reader.  It is
+called as `callback(database_alias)` after the current transaction commits.
+This is useful when the read side is a cheap generation lookup but the write
+side must publish to an external system:
+
+```python
+GUARDIAN_PERMISSION_CACHE_GENERATION = "myapp.cache.read_generation"
+GUARDIAN_PERMISSION_CACHE_INVALIDATOR = "myapp.cache.invalidate_generation"
+```
+
+If this setting is omitted, a configured generation policy object's
+`invalidate(database_alias)` method is used.  If both are omitted, no
+invalidation is scheduled.
+
+Defaults to `None`.
+
 ## `GUARDIAN_LEGACY_GLOBAL_PERMS_GROUP_UNION`
 
 !!! abstract "Added in version 3.5.1"

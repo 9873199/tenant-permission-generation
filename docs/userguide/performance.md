@@ -143,3 +143,82 @@ for project in projects:
     # No additional lookups needed to check permissions
     checker.has_perm('change_project', project)
 ```
+
+## Multiple databases and cache invalidation
+
+An `ObjectPermissionChecker` may be reused across several tenant databases.
+Objects with the same primary key in two databases are different objects, so
+the cache key always includes the database alias.  Reads use the object's
+database (`.using(alias)`) for `Permission`, `ContentType`, group membership
+and both generic and direct object-permission models.
+
+This also applies to group permissions and `GUARDIAN_AUTO_PREFETCH`: the
+subject-level prefetch store records which alias and generation it covers and
+loads another alias on demand instead of reusing a default-database result.
+
+Special subjects and keys:
+
+- `AnonymousUser` is resolved to guardian's database-backed anonymous user, so
+  the cache subject is that user model plus its primary key, not a
+  process-global sentinel.  In a multi-database deployment make sure the
+  anonymous user has the identity appropriate for each tenant, or pass the
+  tenant's user instance explicitly instead of `AnonymousUser`.
+- Active superusers short-circuit `has_perm()` to `True`.  `get_perms()` still
+  reads every permission for the concrete content type from the object's
+  database, and superusers are never narrowed by `AUTO_PREFETCH`.
+- Proxy model instances resolve to their concrete model's `ContentType`, which
+  is also how Django stores guardian permission rows by default.
+- Integer, UUID, text and other primary keys are all normalised with
+  `force_str()` inside the key.  The alias, content type and subject remain in
+  the key, so equal string representations in other databases or models do not
+  collide.
+
+### Query counts
+
+With generation tracking disabled (the default), query counts are unchanged:
+
+| Read path | Queries |
+| --- | --- |
+| First single-object check | Same as before; two permission queries for an active user (user + group), plus content-type/model resolution |
+| Repeated check for the same object and generation | 0 |
+| `prefetch_perms()` for N user objects | 1 user-permission query + 1 group-permission query, plus one query per enabled direct permission model |
+| `prefetch_perms()` for a group subject | 1 group-permission query, plus one query per enabled direct group model |
+| `AUTO_PREFETCH`, user subject | 2 generic queries + one per direct model, once per alias/generation |
+| `AUTO_PREFETCH`, group subject | 1 generic query + one per direct group model, once per alias/generation |
+
+With an in-memory generation policy the counts above are unchanged; generation
+lookups are process-local.  A generation reader backed by the database or a
+remote cache adds its own reads: one when a read starts and one immediately
+before a prefetch publishes, which is what lets a late prefetch detect that a
+newer generation has won.  The exact cost is defined by the provider.  One
+guardian test asserts that prefetching three `Post` objects remains 2 queries
+with generation tracking enabled using the in-memory policy.
+
+### Invalidating after commits
+
+Configure `GUARDIAN_PERMISSION_CACHE_GENERATION` to make permission writes
+publish a new generation.  Invalidation is registered with
+`transaction.on_commit()`, so:
+
+- a committed revoke makes old prefetch entries unreachable;
+- a rolled-back revoke neither clears the cache nor publishes early;
+- a prefetch that started in the old generation is dropped when it finishes;
+- permission row changes, group membership changes and deletion/re-creation of
+  a permissioned object all cross the same boundary.
+
+Business callbacks run after commit, outside the database write lock.  Do not
+perform generation publication synchronously from a signal receiver.
+
+### Migration notes
+
+No database migration is required.  The caches are in-process and their keys
+changed from `(content_type_id, pk)` to a `PermissionCacheKey` containing the
+alias, content type, PK, subject and generation.  Code that inspected the
+private `_obj_perms_cache` keys should use `checker.get_local_cache_key(obj)`.
+`_guardian_perms_cache` remains dict-compatible, and
+`evict_obj_perms_cache()` continues to work.
+
+If an application writes permission rows with raw SQL or with a bulk API that
+does not send Django model signals, call
+`guardian.cache.schedule_permission_cache_invalidation(alias)` in the same
+transaction after the write.  The helper defers publication until commit.

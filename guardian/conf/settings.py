@@ -42,6 +42,16 @@ GET_CONTENT_TYPE = getattr(settings, "GUARDIAN_GET_CONTENT_TYPE", "guardian.ctyp
 
 AUTO_PREFETCH = getattr(settings, "GUARDIAN_AUTO_PREFETCH", False)
 
+# Optional permission-cache generation policy.  When unset, cache keys use a
+# constant generation and no extra reads or invalidation work are performed.
+# When set, cache entries are namespaced by the value returned for each
+# database alias, and permission writes publish a new generation on commit.
+PERMISSION_CACHE_GENERATION = getattr(settings, "GUARDIAN_PERMISSION_CACHE_GENERATION", None)
+
+# Optional separate invalidation callback.  If omitted, a generation policy
+# object with an ``invalidate(database_alias)`` method is used.
+PERMISSION_CACHE_INVALIDATOR = getattr(settings, "GUARDIAN_PERMISSION_CACHE_INVALIDATOR", None)
+
 # Restores the pre-3.5.1 get_objects_for_user behaviour fixed in GHSA-5729-mvhf-9gq4. Insecure, removed in 3.6.0.
 LEGACY_GLOBAL_PERMS_GROUP_UNION = getattr(settings, "GUARDIAN_LEGACY_GLOBAL_PERMS_GROUP_UNION", False)
 
