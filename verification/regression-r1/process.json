@@ -1,0 +1,23 @@
+{
+  "time": "2026-11-27T04:17:12+08:00",
+  "pid": 32732,
+  "controller_pid": 10592,
+  "argv": [
+    "D:\\hc\\userFeedback\\cache\\execution-security30-20261125-r1\\runtime-tasks\\permission-cache\\env\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "guardian/testapp/tests",
+    "--ds=guardian.testapp.testsettings",
+    "-o",
+    "addopts=",
+    "-o",
+    "cache_dir=D:\\hc\\userFeedback\\cache\\execution-security30-20261125-r1\\evaluation\\uid12437-today-r1\\regression-r1\\tmp\\pytest-cache",
+    "--basetemp",
+    "D:\\hc\\userFeedback\\cache\\execution-security30-20261125-r1\\evaluation\\uid12437-today-r1\\regression-r1\\tmp\\pytest",
+    "--disable-socket",
+    "--allow-hosts=127.0.0.1,::1"
+  ],
+  "cwd": "D:\\hc\\userFeedback\\cache\\execution-security30-20261125-r1\\evaluation\\uid12437-today-r1\\replay-source"
+}

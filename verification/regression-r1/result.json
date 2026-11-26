@@ -1,0 +1,28 @@
+{
+  "time": "2026-11-27T04:24:23+08:00",
+  "uid": 12437,
+  "argv": [
+    "D:\\hc\\userFeedback\\cache\\execution-security30-20261125-r1\\runtime-tasks\\permission-cache\\env\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "guardian/testapp/tests",
+    "--ds=guardian.testapp.testsettings",
+    "-o",
+    "addopts=",
+    "-o",
+    "cache_dir=D:\\hc\\userFeedback\\cache\\execution-security30-20261125-r1\\evaluation\\uid12437-today-r1\\regression-r1\\tmp\\pytest-cache",
+    "--basetemp",
+    "D:\\hc\\userFeedback\\cache\\execution-security30-20261125-r1\\evaluation\\uid12437-today-r1\\regression-r1\\tmp\\pytest",
+    "--disable-socket",
+    "--allow-hosts=127.0.0.1,::1"
+  ],
+  "cwd": "D:\\hc\\userFeedback\\cache\\execution-security30-20261125-r1\\evaluation\\uid12437-today-r1\\replay-source",
+  "exit_code": 0,
+  "seconds": 431.24212098121643,
+  "source_manifest_sha256": "c4415acf9131549aa4937268d9eefd968c1bff69f030e0650c318fae1980e813",
+  "stdout_sha256": "6f47a623719e92fe4e8260cf8f306504ea3ac27777d809f1fa33d3991b898a41",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "no_live_database_or_remote_audit": true
+}

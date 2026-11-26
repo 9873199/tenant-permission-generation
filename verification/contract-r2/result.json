@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "D:\\hc\\userFeedback\\cache\\execution-security30-20261125-r1\\runtime-tasks\\permission-cache\\env\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "-s",
+    "D:\\hc\\userFeedback\\cache\\execution-security30-20261125-r1\\evaluation\\uid12437-today-r1\\test_contract_independent_r2.py::test_prefetch_publish_race_cannot_erase_new_generation",
+    "--ds=guardian.testapp.testsettings",
+    "-o",
+    "addopts=",
+    "-o",
+    "cache_dir=D:\\hc\\userFeedback\\cache\\execution-security30-20261125-r1\\evaluation\\uid12437-today-r1\\contract-r2\\tmp\\cache",
+    "--basetemp",
+    "D:\\hc\\userFeedback\\cache\\execution-security30-20261125-r1\\evaluation\\uid12437-today-r1\\contract-r2\\tmp\\pytest"
+  ],
+  "cwd": "D:\\hc\\userFeedback\\cache\\execution-security30-20261125-r1\\evaluation\\uid12437-today-r1",
+  "exit_code": 1,
+  "review": "Second observation uses real ORM old entries and records public has_perm result after the raced publication; original r1 kept."
+}

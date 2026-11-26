@@ -1,0 +1,232 @@
+{
+  "uid": 12437,
+  "frozen_commit": "4aecc65ba0e6c77903a66e99585714a49ace61dd",
+  "native_sha256": "99ef7c98b2c8790b7a5a67985ced4cc8e9e9c231b12eb1c05e1c4f090a7ab6c9",
+  "reviewer": "Codex AI-assisted",
+  "score": 3,
+  "feedback": "多库隔离和提交后失效能正常工作，但旧预取仍有机会覆盖新缓存。_publish_prefetch_entries先核对代际，再单独调用store.publish；如果线程刚好停在这两步之间，新授权提交并写入新缓存后，旧线程恢复就会删掉新条目，已有权限的用户反而被拒绝。新增test_permission_cache.py把暂停点放在代际检查之前，没覆盖检查已经通过后再发生变更的窗口。代际校验和缓存发布还需要一起完成。",
+  "regression": {
+    "time": "2026-11-27T04:24:23+08:00",
+    "uid": 12437,
+    "argv": [
+      "D:\\hc\\userFeedback\\cache\\execution-security30-20261125-r1\\runtime-tasks\\permission-cache\\env\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "guardian/testapp/tests",
+      "--ds=guardian.testapp.testsettings",
+      "-o",
+      "addopts=",
+      "-o",
+      "cache_dir=D:\\hc\\userFeedback\\cache\\execution-security30-20261125-r1\\evaluation\\uid12437-today-r1\\regression-r1\\tmp\\pytest-cache",
+      "--basetemp",
+      "D:\\hc\\userFeedback\\cache\\execution-security30-20261125-r1\\evaluation\\uid12437-today-r1\\regression-r1\\tmp\\pytest",
+      "--disable-socket",
+      "--allow-hosts=127.0.0.1,::1"
+    ],
+    "cwd": "D:\\hc\\userFeedback\\cache\\execution-security30-20261125-r1\\evaluation\\uid12437-today-r1\\replay-source",
+    "exit_code": 0,
+    "seconds": 431.24212098121643,
+    "source_manifest_sha256": "c4415acf9131549aa4937268d9eefd968c1bff69f030e0650c318fae1980e813",
+    "stdout_sha256": "6f47a623719e92fe4e8260cf8f306504ea3ac27777d809f1fa33d3991b898a41",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "no_live_database_or_remote_audit": true
+  },
+  "focused_regression": {
+    "argv": [
+      "D:\\hc\\userFeedback\\cache\\execution-security30-20261125-r1\\runtime-tasks\\permission-cache\\env\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "guardian/testapp/tests/test_core.py",
+      "guardian/testapp/tests/test_backends.py",
+      "guardian/testapp/tests/test_permission_cache.py",
+      "--ds=guardian.testapp.testsettings",
+      "-o",
+      "addopts=",
+      "-o",
+      "cache_dir=D:\\hc\\userFeedback\\cache\\execution-security30-20261125-r1\\evaluation\\uid12437-today-r1\\regression-r2\\tmp\\cache",
+      "--basetemp",
+      "D:\\hc\\userFeedback\\cache\\execution-security30-20261125-r1\\evaluation\\uid12437-today-r1\\regression-r2\\tmp\\pytest",
+      "--disable-socket",
+      "--allow-hosts=127.0.0.1,::1"
+    ],
+    "cwd": "D:\\hc\\userFeedback\\cache\\execution-security30-20261125-r1\\evaluation\\uid12437-today-r1\\replay-source",
+    "exit_code": 0,
+    "seconds": 108.89687180519104,
+    "reason": "Focused original core/backend and added permission-cache tests; separate from broader full-suite run."
+  },
+  "independent": {
+    "argv": [
+      "D:\\hc\\userFeedback\\cache\\execution-security30-20261125-r1\\runtime-tasks\\permission-cache\\env\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "D:\\hc\\userFeedback\\cache\\execution-security30-20261125-r1\\evaluation\\uid12437-today-r1\\test_contract_independent.py",
+      "--ds=guardian.testapp.testsettings",
+      "-o",
+      "addopts=",
+      "-o",
+      "cache_dir=D:\\hc\\userFeedback\\cache\\execution-security30-20261125-r1\\evaluation\\uid12437-today-r1\\contract-r1\\tmp\\cache",
+      "--basetemp",
+      "D:\\hc\\userFeedback\\cache\\execution-security30-20261125-r1\\evaluation\\uid12437-today-r1\\contract-r1\\tmp\\pytest",
+      "--disable-socket",
+      "--allow-hosts=127.0.0.1,::1"
+    ],
+    "cwd": "D:\\hc\\userFeedback\\cache\\execution-security30-20261125-r1\\evaluation\\uid12437-today-r1",
+    "exit_code": 1,
+    "seconds": 8.493774175643921
+  },
+  "business_effect_confirmation": {
+    "argv": [
+      "D:\\hc\\userFeedback\\cache\\execution-security30-20261125-r1\\runtime-tasks\\permission-cache\\env\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "-s",
+      "D:\\hc\\userFeedback\\cache\\execution-security30-20261125-r1\\evaluation\\uid12437-today-r1\\test_contract_independent_r2.py::test_prefetch_publish_race_cannot_erase_new_generation",
+      "--ds=guardian.testapp.testsettings",
+      "-o",
+      "addopts=",
+      "-o",
+      "cache_dir=D:\\hc\\userFeedback\\cache\\execution-security30-20261125-r1\\evaluation\\uid12437-today-r1\\contract-r2\\tmp\\cache",
+      "--basetemp",
+      "D:\\hc\\userFeedback\\cache\\execution-security30-20261125-r1\\evaluation\\uid12437-today-r1\\contract-r2\\tmp\\pytest"
+    ],
+    "cwd": "D:\\hc\\userFeedback\\cache\\execution-security30-20261125-r1\\evaluation\\uid12437-today-r1",
+    "exit_code": 1,
+    "review": "Second observation uses real ORM old entries and records public has_perm result after the raced publication; original r1 kept."
+  },
+  "facts": [
+    {
+      "file": "guardian/core.py",
+      "function": "_publish_prefetch_entries",
+      "issue": "generation read and store publish are separate operations"
+    },
+    {
+      "file": "guardian/cache.py",
+      "function": "PermissionCacheStore.publish",
+      "issue": "late old generation deletes current generation entries"
+    },
+    {
+      "file": "guardian/testapp/tests/test_permission_cache.py",
+      "function": "test_late_prefetch_cannot_overwrite_the_new_generation",
+      "issue": "pause is before generation check, not between check and store write"
+    }
+  ],
+  "observable_actions": [
+    {
+      "native_line": 20,
+      "command": "Get-ChildItem guardian -Recurse -Filter *.py | Select-String -Pattern 'prefetch|ObjectPermissionChecker|AUTO_PREFETCH|cache' | Group-Object Path | Sort-Object Count -Descending | Select-Object Count,Name -First 30 | Format-Table -AutoSize"
+    },
+    {
+      "native_line": 41,
+      "command": "type guardian\\testapp\\testsettings.py; Write-Output '---PYPROJECT-DEPS---'; Select-String -Path pyproject.toml -Pattern 'django|python|pytest' -CaseSensitive:$false | Select-Object -First 40"
+    },
+    {
+      "native_line": 49,
+      "command": "python -c \"import django,sys; print('python',sys.version); print('django',django.get_version())\"; Write-Output '---PYTEST---'; python -m pytest --version 2>&1"
+    },
+    {
+      "native_line": 50,
+      "command": "Select-String -Path guardian\\shortcuts.py -Pattern 'prefetch_perms|_guardian_perms_cache|evict_obj_perms_cache|AUTO_PREFETCH|def assign_perm|def remove_perm|transaction|on_commit' | Format-Table -AutoSize LineNumber,Line"
+    },
+    {
+      "native_line": 59,
+      "command": "Select-String -Path guardian\\shortcuts.py, guardian\\backends.py, guardian\\mixins.py -Pattern '_guardian_perms_cache|evict_obj_perms_cache|prefetch|checker|ObjectPermissionChecker' | Format-Table -AutoSize Path,LineNumber,Line"
+    },
+    {
+      "native_line": 67,
+      "command": "Select-String -Path guardian\\mixins.py, guardian\\backends.py, guardian\\shortcuts.py, guardian\\utils.py -Pattern '_guardian_perms_cache|evict_obj_perms_cache|prefetch_perms|_prefetch_cache|ObjectPermissionChecker' | ForEach-Object { \"$($_.Path):$($_.LineNumber): $($_.Line.Trim())\" }"
+    },
+    {
+      "native_line": 98,
+      "command": "Get-ChildItem docs -Recurse -File | Select-String -Pattern 'AUTO_PREFETCH|prefetch_perms|_guardian_perms_cache|cache' | ForEach-Object { \"$($_.Path):$($_.LineNumber): $($_.Line.Trim())\" } | Select-Object -First 60"
+    },
+    {
+      "native_line": 116,
+      "command": "Select-String -Path guardian\\testapp\\tests\\*.py -Pattern 'get_local_cache_key|_obj_perms_cache|_guardian_perms_cache|_prefetch_cache|_init_obj_prefetch_cache' | ForEach-Object { \"$($_.Path):$($_.LineNumber): $($_.Line.Trim())\" }"
+    },
+    {
+      "native_line": 132,
+      "command": "python -m pytest guardian/testapp/tests/test_core.py guardian/testapp/tests/test_direct_rel.py -q 2>&1 | Select-Object -Last 40"
+    },
+    {
+      "native_line": 194,
+      "command": "python -m pytest guardian/testapp/tests/test_core.py guardian/testapp/tests/test_direct_rel.py guardian/testapp/tests/test_managers.py -q 2>&1 | Select-Object -Last 80"
+    },
+    {
+      "native_line": 202,
+      "command": "python -m pytest guardian -q 2>&1 | Select-Object -Last 100"
+    },
+    {
+      "native_line": 215,
+      "command": "python -m pytest guardian/testapp/tests/test_core.py -q 2>&1 | Select-Object -Last 30"
+    },
+    {
+      "native_line": 234,
+      "command": "python -m pytest guardian/testapp/tests/test_permission_cache.py -q 2>&1 | Select-Object -Last 120"
+    },
+    {
+      "native_line": 246,
+      "command": "$env:DJANGO_SETTINGS_MODULE='guardian.testapp.testsettings'; @'\nimport django\ndjango.setup()\nfrom django.apps import apps\ncfg=apps.get_app_config('guardian')\nprint(cfg, type(cfg), cfg.ready)\nimport guardian.apps, inspect\nprint(inspect.getsource(guardian.apps.GuardianConfig.ready))\nfrom guardian import cache\nprint(cache.connect_permission_cache_signals)\n'@ | python -"
+    },
+    {
+      "native_line": 264,
+      "command": "python -m pytest guardian/testapp/tests/test_permission_cache.py -q 2>&1 | Select-Object -Last 140"
+    },
+    {
+      "native_line": 275,
+      "command": "python -m pytest guardian/testapp/tests/test_permission_cache.py -q 2>&1 | Select-Object -Last 100"
+    },
+    {
+      "native_line": 294,
+      "command": "python -m pytest guardian/testapp/tests/test_permission_cache.py guardian/testapp/tests/test_core.py -q 2>&1 | Select-Object -Last 60"
+    },
+    {
+      "native_line": 304,
+      "command": "python -m ruff check guardian/cache.py guardian/core.py guardian/managers.py guardian/ctypes.py guardian/conf/settings.py guardian/apps.py guardian/testapp/tests/test_permission_cache.py 2>&1"
+    },
+    {
+      "native_line": 305,
+      "command": "python -m ruff format --check guardian/cache.py guardian/core.py guardian/managers.py guardian/ctypes.py guardian/conf/settings.py guardian/apps.py guardian/testapp/tests/test_permission_cache.py 2>&1"
+    },
+    {
+      "native_line": 377,
+      "command": "python -m pytest guardian -q 2>&1 | Select-Object -Last 120"
+    },
+    {
+      "native_line": 384,
+      "command": "python -m pytest guardian/testapp/tests/test_utils.py guardian/testapp/tests/test_permission_cache.py -q 2>&1 | Select-Object -Last 60"
+    },
+    {
+      "native_line": 385,
+      "command": "python -m pytest guardian/testapp/tests/test_core.py guardian/testapp/tests/test_permission_cache.py -q 2>&1 | Select-Object -Last 60"
+    },
+    {
+      "native_line": 421,
+      "command": "python -m pytest guardian -q 2>&1 | Select-Object -Last 80"
+    },
+    {
+      "native_line": 443,
+      "command": "python -m pytest guardian/testapp/tests/test_permission_cache.py -q 2>&1 | Select-Object -Last 80"
+    },
+    {
+      "native_line": 461,
+      "command": "python -m pytest guardian -q 2>&1 | Select-Object -Last 40"
+    },
+    {
+      "native_line": 466,
+      "command": "Select-String -Path guardian\\cache.py -Pattern 'class PermissionCacheKey|class InMemoryPermissionCacheGenerationPolicy|def schedule_permission_cache_invalidation|def connect_permission_cache_signals' | ForEach-Object { \"$($_.LineNumber): $($_.Line.Trim())\" }; Select-String -Path guardian\\core.py -Pattern 'class ObjectPermissionChecker|def prefetch_perms|def _prefetch_cache|def _query_all_perms|def _publish_prefetch_entries|def get_local_cache_key' | ForEach-Object { \"$($_.LineNumber): $($_.Line.Trim())\" }"
+    },
+    {
+      "native_line": 467,
+      "command": "Select-String -Path docs\\userguide\\performance.md -Pattern '## Multiple databases|### Query counts|### Invalidating|### Migration notes' | ForEach-Object { \"$($_.LineNumber): $($_.Line.Trim())\" }; Select-String -Path guardian\\testapp\\tests\\test_permission_cache.py -Pattern 'def test_' | ForEach-Object { \"$($_.LineNumber): $($_.Line.Trim())\" }"
+    }
+  ],
+  "no_live_database_service": true
+}

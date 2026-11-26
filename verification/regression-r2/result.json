@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "D:\\hc\\userFeedback\\cache\\execution-security30-20261125-r1\\runtime-tasks\\permission-cache\\env\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "guardian/testapp/tests/test_core.py",
+    "guardian/testapp/tests/test_backends.py",
+    "guardian/testapp/tests/test_permission_cache.py",
+    "--ds=guardian.testapp.testsettings",
+    "-o",
+    "addopts=",
+    "-o",
+    "cache_dir=D:\\hc\\userFeedback\\cache\\execution-security30-20261125-r1\\evaluation\\uid12437-today-r1\\regression-r2\\tmp\\cache",
+    "--basetemp",
+    "D:\\hc\\userFeedback\\cache\\execution-security30-20261125-r1\\evaluation\\uid12437-today-r1\\regression-r2\\tmp\\pytest",
+    "--disable-socket",
+    "--allow-hosts=127.0.0.1,::1"
+  ],
+  "cwd": "D:\\hc\\userFeedback\\cache\\execution-security30-20261125-r1\\evaluation\\uid12437-today-r1\\replay-source",
+  "exit_code": 0,
+  "seconds": 108.89687180519104,
+  "reason": "Focused original core/backend and added permission-cache tests; separate from broader full-suite run."
+}
